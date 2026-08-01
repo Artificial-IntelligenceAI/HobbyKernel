@@ -4,7 +4,7 @@ A hobby operating system kernel, built from scratch for fun and learning. No pro
 
 ## Status
 
-Just getting started — target architecture, language, and boot method are still undecided.
+Just getting started — implementation language is Rust. Target architecture and boot method are still undecided.
 
 ## License
 

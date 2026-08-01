@@ -12,4 +12,6 @@ A from-scratch hobby OS kernel. Low expectations, high fun — this is a learnin
 
 ## Status
 
-Architecture, implementation language, and boot method are all still undecided as of the initial commit — see the repo's commit history / README for the latest.
+- Implementation language: **Rust** (decided 2026-08-01). Reasoning: for AI-driven implementation, Rust's strict, pedagogical compiler diagnostics catch bugs at compile time instead of as silent runtime failures in QEMU — valuable given how expensive kernel bugs are to debug at runtime. Caveat: much of the actual kernel (MMIO, interrupt handlers, raw hardware access) will live in `unsafe` blocks where the borrow checker's guarantees don't apply.
+- Target architecture: undecided.
+- Boot method: undecided.

@@ -4,7 +4,7 @@ A hobby operating system kernel, built from scratch for fun and learning. No pro
 
 ## Status
 
-Just getting started — the kernel core is Zig, the OS surface above it is Rust. Target architecture and boot method are still undecided.
+Just getting started. The kernel core is Zig, the OS surface above it is Rust, targeting ARM64 (AArch64) on QEMU's `virt` machine, with a custom bootloader.
 
 ## License
 

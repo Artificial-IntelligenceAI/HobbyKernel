@@ -4,7 +4,7 @@ A hobby operating system kernel, built from scratch for fun and learning. No pro
 
 ## Status
 
-The kernel core is Zig, the OS surface above it is Rust, targeting ARM64 (AArch64) on QEMU's `virt` machine, with a custom bootloader. It currently boots and prints its exception level plus a hello-world message over the serial console — nothing more yet.
+The kernel core is Zig, the OS surface above it is Rust, targeting ARM64 (AArch64) on QEMU's `virt` machine, with a custom bootloader. It boots, prints its exception level and a hello-world message, and installs an exception vector table that reports unhandled faults (exception type, `ESR_EL1`, `FAR_EL1`, `ELR_EL1`) instead of silently hanging.
 
 ## Building and running
 

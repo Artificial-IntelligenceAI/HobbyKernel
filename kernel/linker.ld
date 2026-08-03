@@ -6,6 +6,14 @@ SECTIONS
 
     .text : {
         KEEP(*(.text.boot))
+    }
+
+    /* VBAR_EL1 requires the vector table base to be 2 KiB (0x800) aligned. */
+    .text.vectors ALIGN(0x800) : {
+        KEEP(*(.text.vectors))
+    }
+
+    .text.rest : {
         *(.text*)
     }
 

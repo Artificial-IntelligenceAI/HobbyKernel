@@ -18,3 +18,19 @@ pub fn putHex(value: u64) void {
         putc(c);
     }
 }
+
+pub fn putDec(value: u64) void {
+    if (value == 0) {
+        putc('0');
+        return;
+    }
+    var buf: [20]u8 = undefined;
+    var i: usize = 20;
+    var v = value;
+    while (v > 0) {
+        i -= 1;
+        buf[i] = '0' + @as(u8, @intCast(v % 10));
+        v /= 10;
+    }
+    puts(buf[i..]);
+}

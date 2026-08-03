@@ -4,7 +4,7 @@ A hobby operating system kernel, built from scratch for fun and learning. No pro
 
 ## Status
 
-Just getting started — implementation language is Rust. Target architecture and boot method are still undecided.
+Just getting started — the kernel core will mix Rust and Zig, with Rust only for the OS surface above it. Target architecture and boot method are still undecided.
 
 ## License
 

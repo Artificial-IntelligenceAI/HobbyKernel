@@ -12,6 +12,6 @@ A from-scratch hobby OS kernel. Low expectations, high fun — this is a learnin
 
 ## Status
 
-- Implementation language: **Rust** (decided 2026-08-01). Reasoning: for AI-driven implementation, Rust's strict, pedagogical compiler diagnostics catch bugs at compile time instead of as silent runtime failures in QEMU — valuable given how expensive kernel bugs are to debug at runtime. Caveat: much of the actual kernel (MMIO, interrupt handlers, raw hardware access) will live in `unsafe` blocks where the borrow checker's guarantees don't apply.
+- Implementation language: **Rust + Zig for the kernel core, Rust only for the OS surface above it** (decided 2026-08-01/03). Rust was chosen first for its strict, pedagogical compiler diagnostics — valuable for AI-driven implementation since it catches bugs at compile time instead of as silent runtime failures in QEMU. Zig was then added into the kernel core alongside Rust at the user's request (this is a "just for fun" project — breakage is fine). Wherever Zig and Rust code meet inside the kernel, they'll need to cross a C-ABI boundary (`extern "C"`) since neither language's native calling convention/type layout is compatible with the other. The specific split of which kernel modules are Zig vs. Rust is not yet decided — likely to shake out per-module as implementation starts.
 - Target architecture: undecided.
 - Boot method: undecided.
